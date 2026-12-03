@@ -120,7 +120,7 @@ export const MobileEditorialFeed: React.FC<MobileEditorialFeedProps> = ({
             className="w-14 h-20 flex-shrink-0 bg-white border border-[#121317]/15 shadow-xs overflow-hidden cursor-pointer active:scale-95 transition-transform"
           >
             <img
-              src={activeIssue?.coverImage || '/october-2026-cover.png'}
+              src={activeIssue?.coverImage || '/december-2026-cover.png'}
               alt="Issue Cover"
               className="w-full h-full object-cover"
             />

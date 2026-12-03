@@ -1,5 +1,5 @@
 import * as pdfjsLib from 'pdfjs-dist';
-import { Article, NOVEMBER_ARTICLES } from '../data/magazineContent';
+import { Article, DECEMBER_ARTICLES, NOVEMBER_ARTICLES } from '../data/magazineContent';
 
 // Configure PDF.js worker with matching local build
 if (typeof window !== 'undefined') {
@@ -117,6 +117,9 @@ function generateSeasonalDossiers(
     return [...NOVEMBER_ARTICLES];
   }
   const isDec = monthYear.toLowerCase().includes('dec');
+  if (isDec) {
+    return [...DECEMBER_ARTICLES];
+  }
 
   const headlines = isNov
     ? [

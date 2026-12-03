@@ -22,6 +22,7 @@ import { Article, MAGAZINE_DETAILS } from './data/magazineContent';
 import { getInitialArticles, saveArticlesToCMS } from './utils/cmsStorage';
 import {
   ArchivedIssue,
+  DEFAULT_DECEMBER_ISSUE,
   DEFAULT_NOVEMBER_ISSUE,
   DEFAULT_OCTOBER_ISSUE,
   listArchivedIssues,
@@ -32,7 +33,7 @@ import {
 } from './utils/issueArchive';
 import { publishIssueGlobally } from './utils/liveSyncService';
 
-const DEFAULT_PDF_URL = '/tli-november-2026.pdf';
+const DEFAULT_PDF_URL = '/tli-december-2026.pdf';
 
 export default function App() {
   const [activeCategory, setActiveCategory] = useState<string>('Home');
@@ -49,9 +50,13 @@ export default function App() {
   // Active Magazine PDF state
   const [activePdfUrl, setActivePdfUrl] = useState<string>(DEFAULT_PDF_URL);
 
-  // Multi-issue archive state (defaults to November 2026 with October in archive)
-  const [archivedIssues, setArchivedIssues] = useState<ArchivedIssue[]>([DEFAULT_NOVEMBER_ISSUE, DEFAULT_OCTOBER_ISSUE]);
-  const [activeIssue, setActiveIssue] = useState<ArchivedIssue | null>(DEFAULT_NOVEMBER_ISSUE);
+  // Multi-issue archive state (defaults to December 2026 with November & October in archive)
+  const [archivedIssues, setArchivedIssues] = useState<ArchivedIssue[]>([
+    DEFAULT_DECEMBER_ISSUE,
+    DEFAULT_NOVEMBER_ISSUE,
+    DEFAULT_OCTOBER_ISSUE,
+  ]);
+  const [activeIssue, setActiveIssue] = useState<ArchivedIssue | null>(DEFAULT_DECEMBER_ISSUE);
 
   // Refresh the list of archived issues from IndexedDB
   const refreshArchive = useCallback(async () => {
@@ -59,7 +64,7 @@ export default function App() {
     setArchivedIssues(issues);
   }, []);
 
-  // On mount: load archived issues list & restore the active issue (defaulting to November 2026)
+  // On mount: load archived issues list & restore the active issue (defaulting to December 2026)
   useEffect(() => {
     (async () => {
       await refreshArchive();
@@ -108,7 +113,7 @@ export default function App() {
         title: meta.title,
         issueLabel: meta.issueLabel,
         monthYear: cleanMonthYear,
-        coverImage: meta.coverImage || '/november-2026-cover.png',
+        coverImage: meta.coverImage || '/december-2026-cover.png',
         pageCount: meta.pageCount,
         articles: extractedArticles,
       });
@@ -120,7 +125,7 @@ export default function App() {
         title: meta.title,
         issueLabel: meta.issueLabel,
         fileName: file.name,
-        coverImage: meta.coverImage || '/november-2026-cover.png',
+        coverImage: meta.coverImage || '/december-2026-cover.png',
         pageCount: meta.pageCount,
         uploadedAt: new Date().toISOString(),
         articles: extractedArticles,
@@ -240,9 +245,9 @@ export default function App() {
             onOpenPdfReader={() => setIsPdfReaderOpen(true)}
             onOpenCMS={() => setIsCMSOpen(true)}
             pdfUrl={activePdfUrl}
-            coverImage={activeIssue?.coverImage || '/october-2026-cover.png'}
-            issueTitle={activeIssue?.issueLabel || 'OCTOBER 2026'}
-            pageCount={activeIssue?.pageCount || 68}
+            coverImage={activeIssue?.coverImage || '/december-2026-cover.png'}
+            issueTitle={activeIssue?.issueLabel || 'DECEMBER 2026'}
+            pageCount={activeIssue?.pageCount || 32}
             archivedIssues={archivedIssues}
             activeIssueId={activeIssue?.id}
             onSwitchIssue={handleSwitchIssue}
@@ -317,9 +322,9 @@ export default function App() {
         isOpen={isPdfReaderOpen}
         onClose={() => setIsPdfReaderOpen(false)}
         pdfUrl={activePdfUrl}
-        pdfTitle={activeIssue?.title || "The Legends Ink — October 2026 Issue"}
-        pdfIssue={activeIssue?.issueLabel || "VOL. 01 • ISSUE 03 • OCTOBER 2026 • 68 PAGES"}
-        coverImage={activeIssue?.coverImage || "/october-2026-cover.png"}
+        pdfTitle={activeIssue?.title || "The Legends Ink — December 2026 Issue"}
+        pdfIssue={activeIssue?.issueLabel || "VOL. 01 • ISSUE 05 • DECEMBER 2026 • 32 PAGES"}
+        coverImage={activeIssue?.coverImage || "/december-2026-cover.png"}
         onOpenUpload={() => {
           setIsPdfReaderOpen(false);
           setIsCMSOpen(true);
@@ -334,8 +339,8 @@ export default function App() {
         articles={articles}
         onUpdateArticles={(updated: Article[]) => setArticles(updated)}
         onUpdatePdfIssue={handleCMSPublishIssue}
-        currentPdfTitle={activeIssue?.title || "The Legends Ink — October 2026 Issue"}
-        currentCoverImage={activeIssue?.coverImage || "/october-2026-cover.png"}
+        currentPdfTitle={activeIssue?.title || "The Legends Ink — December 2026 Issue"}
+        currentCoverImage={activeIssue?.coverImage || "/december-2026-cover.png"}
         archivedIssues={archivedIssues}
         activeIssueId={activeIssue?.id}
         onSwitchIssue={handleSwitchIssue}

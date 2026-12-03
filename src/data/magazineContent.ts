@@ -62,8 +62,8 @@ export const MAGAZINE_DETAILS = {
   postalReg: "JK-BPR/09/2026-28",
   issn: "2583-9985",
   volume: "Volume 01",
-  issue: "Issue 04",
-  dateMonth: "November 2026",
+  issue: "Issue 05",
+  dateMonth: "December 2026",
   coverPrice: "Rs. 50",
   annualSubscription: "Rs. 550",
   editorInChief: "Parvaiz Ahmad Reshi",
@@ -77,6 +77,27 @@ export const MAGAZINE_DETAILS = {
 
 export const ISSUE_EDITIONS: IssueEdition[] = [
   {
+    id: "dec-2026",
+    issueNumber: "Issue 05",
+    volume: "Volume 01",
+    monthYear: "December 2026",
+    dateDisplay: "TUESDAY, DECEMBER 01, 2026",
+    title: "KASHMIR'S FUTURE CANNOT BE BUILT ON PROMISES ALONE",
+    subtitle: "It Must Be Built Through Education — Kashmir Super-30, Cybersecurity & Civic Accountability",
+    editor: "BY EDITORIAL BOARD",
+    coverImage: "/december-2026-cover.png",
+    pages: 32,
+    price: "Rs. 10",
+    status: "current",
+    highlights: [
+      "Cover Story: Kashmir Super-30 at Manasbal — Free Residential NEET & JEE Coaching",
+      "Kashmir Deserves Development, Not Just Sentiments: The Sheshnag Question",
+      "Schools Need Leaders, Not Empty Chairs: The Sumbal HSS Vacancy",
+      "Cybersecurity Challenges in Kashmir: The Invisible War in the Digital World",
+      "International: Pakistan on the Edge, Abdul El-Sayed & Gaza's Engineer"
+    ]
+  },
+  {
     id: "nov-2026",
     issueNumber: "Issue 04",
     volume: "Volume 01",
@@ -88,7 +109,7 @@ export const ISSUE_EDITIONS: IssueEdition[] = [
     coverImage: "/november-2026-cover.png",
     pages: 32,
     price: "Rs. 50",
-    status: "current",
+    status: "archive",
     highlights: [
       "Cover Story: The Red Gold of Kashmir — Saffron Cultivation in Pampore & Economic Revival",
       "Kashmir’s Dying Chinars: Who Will Save The Soul Of The Valley?",
@@ -153,25 +174,6 @@ export const ISSUE_EDITIONS: IssueEdition[] = [
       "Inaugural Address: The Mission of Independent Print",
       "Governance Benchmarks for Jammu & Kashmir",
       "Youth Employment & Industrial Policy Audit"
-    ]
-  },
-  {
-    id: "dec-2026",
-    issueNumber: "Issue 05",
-    volume: "Volume 01",
-    monthYear: "December 2026",
-    dateDisplay: "TUESDAY, DECEMBER 15, 2026",
-    title: "WINTER SHADOWS & ARTISAN RESILIENCE",
-    subtitle: "Pashmina Weavers, Power Tariffs, and High-Altitude Economies",
-    editor: "BY NAHIDA NOOR",
-    coverImage: "/magazine_images/magazine_photo_21.jpg",
-    pages: 72,
-    price: "Rs. 50",
-    status: "upcoming",
-    highlights: [
-      "Handloom Artisans of Old Srinagar & Budgam",
-      "Hydropower Deficits During Chilai Kalan",
-      "Tourism Forecast for Gulmarg & Pahalgam"
     ]
   }
 ];
@@ -749,8 +751,360 @@ export const OCTOBER_ARTICLES: Article[] = [
   }
 ];
 
-// Default active articles are the latest November 2026 edition
-export const ARTICLES: Article[] = [...NOVEMBER_ARTICLES];
+export const DECEMBER_ARTICLES: Article[] = [
+  {
+    "id": "dec-art-1",
+    "slug": "kashmir-super-30-manasbal-educational-excellence",
+    "title": "Kashmir Super-30 at Manasbal: An Initiative That Could Change the Destiny of a Generation",
+    "subtitle": "Inside the Chinar Centre of Educational Excellence — free residential NEET and JEE coaching for thirty students from economically weaker families across Jammu & Kashmir.",
+    "category": "Cover Story",
+    "author": "The Legends Ink Monthly",
+    "authorRole": "Education & Youth Development Desk",
+    "date": "December 2026",
+    "readTime": "8 min read",
+    "image": "/december_images/page_20_img_30.jpg",
+    "caption": "The inaugural batch of the Chinar Centre of Educational Excellence – Kashmir Super-30 at Manasbal, Ganderbal, with the civil administration and Army officials who facilitated the initiative.",
+    "featured": true,
+    "isCoverStory": true,
+    "pullQuote": "Talent is universal, but opportunity is not. Kashmir does not need thirty success stories alone; it needs a system in which thousands of deserving students can succeed.",
+    "excerpt": "There are moments when an initiative becomes bigger than an announcement, a ceremony or an institutional achievement. The inauguration of the Chinar Centre of Educational Excellence – Kashmir Super-30 at Manasbal, Ganderbal, on November 1, 2026, is one such moment.",
+    "content": [
+      "There are moments when an initiative becomes bigger than an announcement, a ceremony or an institutional achievement. The inauguration of the Chinar Centre of Educational Excellence – Kashmir Super-30 at Manasbal, Ganderbal, on November 1, 2026, is one such moment. At a time when Jammu and Kashmir is confronting serious questions about unemployment, educational inequality, the aspirations of its youth and the growing financial burden on ordinary families, an initiative that offers free, residential coaching for NEET and JEE deserves serious public attention.",
+      "Thirty students. Thirty families. Thirty dreams. And potentially thirty new stories of success. But behind these numbers lies a much larger question: how many talented young Kashmiris have been forced to abandon their dreams simply because their parents could not afford quality education? Across the Valley, a father working as a labourer, a small farmer or a daily-wage earner often spends his entire savings on his child's education, while students from remote villages and border areas face additional burdens of accommodation, transportation and access to experienced faculty.",
+      "The Indian Army's role in facilitating the centre deserves recognition. The initiative is funded by Armoured Vehicles Nigam Limited (AVNL), a Ministry of Defence public sector undertaking, under its Corporate Social Responsibility programme. The Army is facilitating the campus, infrastructure, security and supervision, while NIEDO is responsible for academic delivery and day-to-day functioning. The programme builds upon earlier Kashmir Super-30 initiatives in medical and engineering education, as well as Kashmir Super-50.",
+      "The Manasbal centre offers residential accommodation, modern classrooms, a library, computer laboratory, nutritious meals, study material, regular assessments and professional coaching. Thirty deserving boys from different districts have been selected through a merit-based process involving written examinations, aptitude assessments, psychological screening and personal interviews. Deputy Commissioner Ganderbal, Ms Shreya Singhal, IAS, attended the inauguration alongside a parent of one of the selected students.",
+      "A strong initiative deserves public appreciation, but appreciation should never replace accountability. The success of Kashmir Super-30 must be measured through academic performance, student welfare, examination results and admissions into professional institutions. Parents deserve regular information about their children's progress, and future expansion should consider deserving girls as well, ensuring that talented female students from economically weaker families receive comparable opportunities.",
+      "To the thirty selected students, this opportunity is both a privilege and a responsibility. They carry the expectations of thousands of young people who are still searching for an opportunity to prove themselves. If they succeed, they must return their knowledge to the communities that need it most. Let Manasbal become the beginning and not the end: a model that inspires similar educational opportunities in every district of Jammu and Kashmir."
+    ],
+    "tags": [
+      "Cover Story",
+      "Education",
+      "Kashmir Super-30",
+      "Manasbal",
+      "Youth Empowerment"
+    ]
+  },
+  {
+    "id": "dec-art-2",
+    "slug": "kashmir-deserves-development-not-just-sentiments",
+    "title": "Kashmir Deserves Development, Not Just Sentiments",
+    "subtitle": "An editorial on political promises, public accountability, the Sheshnag controversy and the unfinished dreams of the people.",
+    "category": "Politics",
+    "author": "Parvaiz Ahmad Reshi",
+    "authorRole": "Owner, Publisher & Editor-in-Chief",
+    "date": "December 2026",
+    "readTime": "7 min read",
+    "image": "/december_images/page_6_img_15.jpg",
+    "caption": "Heavy machinery at Sheshnag in the Kashmir Himalayas — development, ecology and politics on a collision course.",
+    "featured": true,
+    "isCoverStory": false,
+    "pullQuote": "Kashmir needs development, not drama; accountability, not excuses; and leadership that listens to people rather than repeatedly appealing to their sentiments.",
+    "excerpt": "Kashmir has heard enough promises. For decades, its people have been asked to believe in political slogans, emotional speeches, changing alliances and carefully crafted narratives. Yet an important question remains: when will these promises translate into visible development on the ground?",
+    "content": [
+      "Kashmir has heard enough promises. For decades, its people have been asked to believe in political slogans, emotional speeches, changing alliances and carefully crafted narratives. Every election brings fresh assurances, every political gathering carries a new message of hope, and every party claims to understand the pain of the people. Yet an important question remains: when will these promises translate into visible development on the ground?",
+      "The people of Jammu and Kashmir deserve more than emotional politics. They deserve reliable roads, modern hospitals, accountable educational institutions, employment opportunities, tourism infrastructure and dignified living conditions. Whether in power or in opposition, every political organisation must answer for its promises, priorities and performance. Citizens are not merely an audience for speeches; they have rights, expectations and legitimate questions.",
+      "The photograph of heavy machinery cutting through the mountain slopes near Sheshnag raises questions that deserve serious public attention. The Border Roads Organisation has undertaken work described as widening existing tracks along the pilgrimage route. The Forest Minister has defended the work as post-pilgrimage maintenance, while opposition leaders have raised concerns about environmental damage. These competing claims demand transparent answers, not political shouting matches.",
+      "The question is not whether Kashmir needs roads. Remote villages need connectivity, patients need access to hospitals, students need reliable transportation. But development must be responsible, scientifically planned and environmentally sustainable. Where were the political voices when ordinary Kashmiris were struggling for basic infrastructure? The administration must explain precisely what is being constructed and why, and must disclose permissions, project scope, technical reports and safeguards.",
+      "Neither being in government nor sitting in opposition should provide an escape from accountability. If a road is sanctioned, when will it be completed? If employment is promised, where are the opportunities? If environmental protection is a priority, who will monitor construction in ecologically sensitive areas? These are not anti-government questions; they are democratic questions, especially when official reviews continue to highlight delays in road projects and concerns about school dropouts.",
+      "Kashmir's future cannot be built on emotional divisions. It must be built on institutions, infrastructure, education, employment, environmental protection and equal opportunities. The mountains of Kashmir have witnessed generations of political promises. It is time those promises were measured against the realities of everyday life."
+    ],
+    "tags": [
+      "Politics",
+      "Editorial",
+      "Governance",
+      "Sheshnag",
+      "Public Accountability"
+    ]
+  },
+  {
+    "id": "dec-art-3",
+    "slug": "schools-need-leaders-not-empty-chairs-sumbal",
+    "title": "Schools Need Leaders, Not Empty Chairs!",
+    "subtitle": "The Sumbal Higher Secondary School question: when institutional leadership goes missing, students deserve answers.",
+    "category": "Education",
+    "author": "Parvaiz Ahmed Reshi",
+    "authorRole": "Owner, Publisher & Editor-in-Chief",
+    "date": "December 2026",
+    "readTime": "6 min read",
+    "image": "/december_images/page_9_img_18.jpg",
+    "caption": "The Government Boys Model Higher Secondary School in Sumbal, Bandipora, where the post of regular institutional head has reportedly remained vacant since March 2026.",
+    "featured": true,
+    "isCoverStory": false,
+    "pullQuote": "A principal's chair is not merely a piece of furniture. It represents responsibility, authority, accountability and leadership.",
+    "excerpt": "Education is the foundation upon which the future of a society is built. Schools are not merely buildings filled with classrooms and textbooks; they are institutions where generations are shaped and the future of a nation takes form.",
+    "content": [
+      "Education is the foundation upon which the future of a society is built. Schools are not merely buildings filled with classrooms, blackboards and textbooks; they are institutions where generations are shaped, dreams are nurtured and the future of a nation takes form. But when an important educational institution is left without regular institutional leadership for months, it raises a serious question about administrative priorities and accountability.",
+      "The situation concerning Sumbal Higher Secondary School, where the post of regular institutional head has reportedly remained vacant since March 2026, deserves urgent attention from the concerned authorities. A higher secondary institution carries enormous responsibilities: it is the stage where students prepare for competitive examinations, professional careers and the challenges of adult life. At this crucial point they need more than teachers and classrooms; they need academic supervision, administrative coordination and institutional direction.",
+      "Who is responsible for ensuring that an institution of this importance functions with proper administrative leadership? Why has the issue reportedly continued since March 2026? Is there a shortage of eligible officers, or has the matter remained pending in official files? These questions deserve clear and responsible answers. The purpose of raising this issue is not to target any individual or department, but to remind the administration that public educational institutions exist for students, not for administrative convenience.",
+      "The most important stakeholders in this matter are the students. Parents from Sumbal and adjoining areas expect their children to receive quality education and responsible supervision in government institutions. Students from rural and semi-urban areas deserve the same opportunities, attention and academic standards as students studying in better-resourced institutions. The future of a student should never depend upon the movement of an administrative file.",
+      "The concerned authorities, including the Director School Education Kashmir, Chief Education Officer Bandipora and the relevant administrative leadership, should take cognisance of the situation. If the regular post remains vacant, an eligible institutional head should be appointed through the appropriate process without unnecessary delay. Until then, a competent officer should be formally entrusted with the responsibilities to ensure that the institution functions smoothly.",
+      "Educational institutions are public assets, and their functioning is a matter of public concern. Parents, civil society members, teachers and responsible citizens have every right to raise questions when an institution is not receiving the attention it deserves. Schools do not need empty chairs; they need committed leaders, responsible administration and a vision for the future. Students are the future of Kashmir, and their education must never be left waiting."
+    ],
+    "tags": [
+      "Education",
+      "Sumbal",
+      "School Leadership",
+      "Bandipora",
+      "Public Accountability"
+    ]
+  },
+  {
+    "id": "dec-art-4",
+    "slug": "sumbals-forgotten-fountains-two-years-of-neglect",
+    "title": "Sumbal's Forgotten Fountains: Two Years of Neglect, Who Will Take Responsibility?",
+    "subtitle": "A public asset turned into a symbol of municipal apathy near Irrigation Colony, Sumbal, Bandipora.",
+    "category": "Social Issues",
+    "author": "The Legends Ink Monthly",
+    "authorRole": "Civic Affairs Bureau",
+    "date": "December 2026",
+    "readTime": "4 min read",
+    "image": "/december_images/page_21_img_31.jpg",
+    "caption": "The defunct water fountain near Irrigation Colony, Sumbal, lying dry, littered with leaves and debris for nearly two years.",
+    "featured": false,
+    "isCoverStory": false,
+    "pullQuote": "If a public water fountain can remain defunct for two years, who is answerable to the people of Sumbal?",
+    "excerpt": "Public infrastructure is created to improve the beauty, environment and quality of life of a town. But what happens when a facility built with public money is left abandoned and neglected?",
+    "content": [
+      "Public infrastructure is created to improve the beauty, environment and quality of life of a town. But what happens when a facility built with public money is left abandoned and neglected? The defunct water fountain near Irrigation Colony, Sumbal, presents an unfortunate example of civic negligence.",
+      "For nearly two years, this water installation has reportedly remained non-functional. What was expected to be an attractive public facility has gradually turned into a neglected structure, filled with dry leaves, dirt and signs of poor maintenance. The question is not merely why a fountain has stopped functioning; the bigger question is why the municipal authorities have apparently failed to restore and maintain a public facility for such a long period.",
+      "Every public project is financed through taxpayers' money, and its responsibility does not end with construction or inauguration. Regular maintenance, cleanliness, timely repairs and accountability are equally important. If a public installation becomes dysfunctional for two years, the concerned department must explain whether the problem is related to technical failure, lack of funds, maintenance arrangements or administrative negligence.",
+      "The Municipal Committee Sumbal should clarify why the fountain has remained non-functional for nearly two years, who is responsible for its maintenance, whether any repair estimate or restoration proposal has been prepared, how much public money was spent on its construction and when the facility will be restored. These are legitimate questions from citizens, not political allegations.",
+      "The authorities should inspect the site, assess the technical condition of the installation, remove accumulated waste and restore the fountain if technically feasible. If restoration is not possible, the reasons should be explained and an appropriate alternative considered. Sumbal is growing, and its civic infrastructure must grow with it. A town's beauty is not determined by buildings and roads alone; clean surroundings, functional public facilities and accountable municipal administration are equally important."
+    ],
+    "tags": [
+      "Social Issues",
+      "Sumbal",
+      "Municipal Accountability",
+      "Civic Infrastructure",
+      "Bandipora"
+    ]
+  },
+  {
+    "id": "dec-art-5",
+    "slug": "cybersecurity-challenges-in-kashmir-invisible-war",
+    "title": "Cybersecurity Challenges in Kashmir: The Invisible War in the Digital World",
+    "subtitle": "Protecting our people, securing our future and confronting the new face of cybercrime across the Valley.",
+    "category": "National",
+    "author": "The Legends Ink Monthly",
+    "authorRole": "Technology & Public Safety Desk",
+    "date": "December 2026",
+    "readTime": "7 min read",
+    "image": "/december_images/page_12_img_22.jpg",
+    "caption": "Digital payments, social media and online services have expanded rapidly across Kashmir, bringing new vulnerabilities with them.",
+    "featured": false,
+    "isCoverStory": false,
+    "pullQuote": "Kashmir cannot afford to remain digitally connected but digitally unprotected.",
+    "excerpt": "Kashmir is witnessing a rapid transformation in the digital age. From online banking and digital payments to social media, online education and government services, technology has become an inseparable part of everyday life. Behind this convenience lies a serious and increasingly complex threat: cybercrime.",
+    "content": [
+      "Kashmir is witnessing a rapid transformation in the digital age. From online banking and digital payments to social media, online education and government services, technology has become an inseparable part of everyday life. However, behind this growing digital convenience lies a serious and increasingly complex threat: cybercrime. The battlefield is no longer confined to geographical borders; it has entered our mobile phones, bank accounts, personal photographs and homes.",
+      "Online financial fraud, phishing, identity theft, fake investment schemes, social media harassment, blackmail, impersonation and the misuse of personal information are among the threats confronting ordinary citizens. Students, government employees, business owners, senior citizens and even educated professionals are vulnerable. The most disturbing aspect is that many victims hesitate to report cybercrime because of embarrassment, fear of stigma or uncertainty about where to seek help, and this silence allows criminals to keep operating.",
+      "Social media has given Kashmir's youth opportunities to communicate, learn and promote businesses, yet its misuse has created serious concerns. Fake accounts, manipulated photographs, online threats, cyberstalking and digital blackmail can destroy reputations and cause lasting psychological harm, with women and young girls particularly vulnerable to image-based abuse. Digital freedom must never become an excuse for digital exploitation.",
+      "Digital banking has also opened new avenues for fraud. Fraudsters use fake customer-care numbers, fraudulent investment applications, phishing links and deceptive payment requests to steal money, often within minutes. For a middle-class family or a small business owner in Kashmir, losing hard-earned savings to cyber fraud can be devastating. Citizens must be educated about secure payments, suspicious links, OTP protection and the dangers of sharing banking details.",
+      "The role of Jammu and Kashmir Police is crucial. Cybercrime investigation requires modern technology, trained personnel, digital forensic capabilities and coordination between law-enforcement agencies and financial institutions. Victims need timely guidance, effective investigation and recovery assistance wherever possible. Cyber police units and awareness programmes must be strengthened across districts, including remote and rural areas. Financial cyber fraud can be reported immediately through the national helpline 1930 and the portal www.cybercrime.gov.in.",
+      "Artificial Intelligence has added another dimension of insecurity through deepfake videos, cloned voices and sophisticated impersonation, making false information appear genuine. Cybersecurity must therefore become a shared responsibility of government, educational institutions, police, banks, media and citizens. The real question is not whether Kashmir is moving towards a digital future; it is whether we are prepared to protect that future. Digital progress without digital protection is incomplete progress."
+    ],
+    "tags": [
+      "National",
+      "Cybersecurity",
+      "Cybercrime",
+      "Digital Safety",
+      "Kashmir"
+    ]
+  },
+  {
+    "id": "dec-art-6",
+    "slug": "belonging-a-journey-of-love-sonia-gandhi-memoir",
+    "title": "Belonging: A Journey of Love — The Untold Story of Love, Loss and Legacy",
+    "subtitle": "Sonia Gandhi's memoir moves beyond the familiar image of a political personality to reveal a private human story of memory, sacrifice and the search for belonging.",
+    "category": "Culture",
+    "author": "Parvaiz Ahmed Reshi",
+    "authorRole": "Owner, Publisher & Editor-in-Chief",
+    "date": "December 2026",
+    "readTime": "5 min read",
+    "image": "/december_images/page_8_img_17.jpg",
+    "caption": "Sonia Gandhi with her memoir Belonging: A Journey of Love, released in November 2026.",
+    "featured": false,
+    "isCoverStory": false,
+    "pullQuote": "Behind every public figure is a private human story — a story of relationships, sacrifices, grief, responsibility and the search for belonging.",
+    "excerpt": "Sometimes, the most powerful stories are not written in political speeches or recorded in history books. They remain hidden in old photographs, personal letters, treasured objects and the memories of those who have lived through extraordinary times.",
+    "content": [
+      "Sometimes, the most powerful stories are not written in political speeches or recorded in history books. They remain hidden in old photographs, personal letters, treasured objects and the memories of those who have lived through extraordinary times. Sonia Gandhi's memoir, Belonging: A Journey of Love, offers readers an intimate glimpse into a life closely connected with some of the most defining moments in modern Indian history.",
+      "Released in November 2026, the 544-page memoir moves beyond the familiar image of a powerful political personality. It introduces readers to a woman whose journey began in Italy, took her to Britain, and eventually brought her to India through her relationship with Rajiv Gandhi. The narrative traces a life transformed by love, family and public duty.",
+      "One of the most touching aspects of the memoir is its account of personal belongings preserved in Rajiv Gandhi's memory. His pens, diaries, visiting cards and even a childhood drawing by Priyanka Gandhi reportedly remain treasured reminders of a family life interrupted by tragedy. These objects may appear ordinary to the outside world, but for a family they represent an entire lifetime of memories.",
+      "Sonia Gandhi's journey was marked by extraordinary personal losses. The assassination of her mother-in-law, former Prime Minister Indira Gandhi, in 1984, and the assassination of her husband Rajiv Gandhi in 1991 changed the course of her life forever. The memoir revisits these painful chapters while reflecting on the responsibilities that eventually brought her into public and political life, including her decision to decline the Prime Minister's position in 2004.",
+      "Perhaps the central question raised by the book is what makes a person truly belong to a country. Is it birthplace, language, culture, relationships or the experiences accumulated over a lifetime? Ultimately, Belonging reminds us that history remembers positions of power, but personal memories preserve the people behind them."
+    ],
+    "tags": [
+      "Culture",
+      "Sonia Gandhi",
+      "Memoir",
+      "Literature",
+      "Indian Politics"
+    ]
+  },
+  {
+    "id": "dec-art-7",
+    "slug": "adnan-altaf-kashmiri-medical-student-bangladesh",
+    "title": "A Promising Kashmiri Medical Student Found Dead in Bangladesh",
+    "subtitle": "Adnan Altaf's tragic death raises questions about student safety, institutional responsibility and the need for urgent diplomatic intervention.",
+    "category": "National",
+    "author": "The Legends Ink Editorial Desk",
+    "authorRole": "National Affairs Bureau",
+    "date": "December 2026",
+    "readTime": "5 min read",
+    "image": "/december_images/page_14_img_23.jpg",
+    "caption": "Thousands of students from Jammu and Kashmir travel abroad each year to pursue medical education, often at enormous financial cost.",
+    "featured": false,
+    "isCoverStory": false,
+    "pullQuote": "A young life has been lost far away from home. The biggest tribute to Adnan would be to ensure that the truth emerges and that other Kashmiri students studying abroad are safer.",
+    "excerpt": "A heartbreaking tragedy has shaken Sopore in north Kashmir after a young Kashmiri MBBS student, Adnan Altaf, was found dead in Bangladesh, bringing an agonising end to two days of uncertainty for his family.",
+    "content": [
+      "A heartbreaking tragedy has shaken Sopore in north Kashmir after a young Kashmiri MBBS student, Adnan Altaf, was found dead in Bangladesh, bringing an agonising end to two days of uncertainty for his family. Adnan was pursuing his medical education at Eastern Medical College in Cumilla, Bangladesh.",
+      "According to reports, he went missing on Monday night, November 2, after leaving the college premises. Despite efforts by his classmates and others to trace him, his whereabouts remained unknown until his body was recovered from a pond in the Burichang area on Wednesday morning. A young man who had travelled abroad with dreams of becoming a doctor has now become the centre of a painful tragedy.",
+      "The circumstances surrounding his death remain unclear. The Bangladeshi authorities have initiated an investigation, and the post-mortem examination is expected to establish important facts. Until the investigation is completed, it would be premature to draw conclusions about what happened.",
+      "For Adnan's family, the tragedy is beyond words. His mother, who was reportedly accompanying him in Bangladesh, is also facing an extremely difficult situation. The family has appealed to the Government of India, the Ministry of External Affairs and the Indian High Commission in Dhaka to intervene urgently and facilitate the return of his mortal remains to Kashmir. This is a moment when diplomatic coordination must translate into immediate humanitarian assistance.",
+      "The incident also raises serious questions about the safety and welfare of Indian students studying overseas. Thousands of students from Jammu and Kashmir travel abroad to pursue medical education, often after making enormous financial and personal sacrifices. Medical colleges must have effective student-support systems, emergency communication arrangements and mechanisms to respond promptly when a student goes missing, while Indian authorities should strengthen coordination with foreign institutions.",
+      "The death of Adnan Altaf must not become just another headline that disappears after a few days. His family deserves answers, and the circumstances of his death must be investigated thoroughly, transparently and impartially. Kashmir mourns a son whose dreams remained unfinished."
+    ],
+    "tags": [
+      "National",
+      "Student Safety",
+      "Sopore",
+      "Bangladesh",
+      "Medical Education"
+    ]
+  },
+  {
+    "id": "dec-art-8",
+    "slug": "a-new-muslim-in-america-journey-to-faith",
+    "title": "A New Muslim in America: When the Heart Finds Its Way to Faith",
+    "subtitle": "Beyond religion, beyond borders — a journey of conviction, courage and spiritual awakening in a divided world.",
+    "category": "International",
+    "author": "The Legends Ink Monthly",
+    "authorRole": "International Affairs Desk",
+    "date": "December 2026",
+    "readTime": "4 min read",
+    "image": "/december_images/page_15_img_24.jpg",
+    "caption": "Faith in America: the freedom to believe, change or reject a religion remains a fundamental human liberty.",
+    "featured": false,
+    "isCoverStory": false,
+    "pullQuote": "The freedom to believe is not a privilege granted by society; it is a human right that deserves protection everywhere.",
+    "excerpt": "In a world increasingly divided by religious misunderstandings, political narratives and cultural differences, every genuine journey towards faith deserves to be understood with dignity and respect.",
+    "content": [
+      "In a world increasingly divided by religious misunderstandings, political narratives and cultural differences, every genuine journey towards faith deserves to be understood with dignity and respect. The story of someone embracing Islam in America carries a message that goes beyond an individual religious decision, raising important questions about identity, freedom of conscience and the universal human search for peace.",
+      "For some, the journey towards Islam begins with curiosity. For others, it begins with reading, questioning, personal experiences or meaningful conversations. Whatever the starting point, embracing a religion is ultimately a deeply personal decision that deserves respect rather than prejudice.",
+      "One of the strongest principles of religious freedom is the right of every individual to choose what they believe. In a democratic society such as the United States, the freedom to practise, change or reject a religion is a fundamental human liberty. A person embracing Islam should not become a target of suspicion, nor should their decision be reduced to a political controversy.",
+      "Muslims in America live in a society of diverse cultures, religions and traditions, and their experiences are not identical. Some face stereotypes and discrimination, while others find opportunities to build bridges through education, dialogue and community engagement. The answer to misunderstanding is not confrontation; it is knowledge, responsible journalism and meaningful communication.",
+      "The significance of a person embracing a new faith is not measured by applause, social-media views or viral videos. Its real significance lies in the sincerity of the individual's decision and the values they choose to practise. A change of faith may transform one person's life, but respect for freedom of belief can strengthen an entire society."
+    ],
+    "tags": [
+      "International",
+      "Faith",
+      "Religious Freedom",
+      "United States",
+      "Society"
+    ]
+  },
+  {
+    "id": "dec-art-9",
+    "slug": "pakistan-a-nation-on-edge-public-frustration",
+    "title": "Pakistan: A Nation on Edge",
+    "subtitle": "Public frustration, political uncertainty and the cry for change as inflation, unemployment and confrontation define the national mood.",
+    "category": "International",
+    "author": "The Legends Ink Monthly",
+    "authorRole": "International Affairs Bureau",
+    "date": "December 2026",
+    "readTime": "6 min read",
+    "image": "/december_images/page_26_img_40.jpg",
+    "caption": "Public marches and political confrontation across Pakistan reflect deeper concerns about governance, inflation and unemployment.",
+    "featured": false,
+    "isCoverStory": false,
+    "pullQuote": "A hungry family does not find comfort in political speeches. An unemployed graduate does not find a future in endless political arguments.",
+    "excerpt": "When public frustration grows beyond political slogans, it becomes a warning that no government can afford to ignore. Pakistan continues to face a difficult period marked by political confrontation, economic pressures and growing public dissatisfaction.",
+    "content": [
+      "When public frustration grows beyond political slogans, it becomes a warning that no government can afford to ignore. Pakistan continues to face a difficult period marked by political confrontation, economic pressures and growing public dissatisfaction. Behind the speeches, announcements and rallies lies a bigger story: the everyday struggle of ordinary citizens.",
+      "For millions of families, the question is no longer simply who governs Pakistan. It is whether the government can provide affordable food, electricity, employment, education, healthcare and a dignified life. Inflation and the rising cost of living have placed enormous pressure on household budgets, and for salaried employees, labourers, small traders and unemployed young people, managing everyday expenses has become increasingly difficult.",
+      "Public frustration is not limited to economic hardship. Political polarisation, institutional tensions and questions about democratic representation have further weakened confidence in the political system. In October 2026, demonstrations by supporters of former Prime Minister Imran Khan contributed to emergency measures in Khyber Pakhtunkhwa.",
+      "One of Pakistan's biggest challenges is its growing youth population. Young people want quality education, employment opportunities and the freedom to build their future, yet unemployment, limited opportunities and political uncertainty have created widespread frustration. A recent Financial Times report highlighted the growing gap between the number of young people entering the working-age population and the availability of formal jobs.",
+      "The country's political landscape remains deeply divided. Repeated protests, arrests, political disputes and restrictions on political activity have raised concerns about democratic space and institutional independence. The people need functioning institutions, not endless political battles; they need accountability, transparency and leadership that places national interests above political survival.",
+      "The frustration visible on Pakistan's streets should not simply be dismissed as opposition politics. It reflects deeper concerns about governance, economic inequality and the quality of life, concerns also identified by the International Monetary Fund. Pakistan needs economic relief for poor and middle-class families, employment for educated youth, accountable governance and political reconciliation instead of confrontation. The people's patience is not unlimited."
+    ],
+    "tags": [
+      "International",
+      "Pakistan",
+      "Economy",
+      "Youth Unemployment",
+      "Governance"
+    ]
+  },
+  {
+    "id": "dec-art-10",
+    "slug": "abdul-el-sayed-first-muslim-us-senator-michigan",
+    "title": "From Immigrant Roots to the United States Senate: Abdul El-Sayed Makes History",
+    "subtitle": "The physician and public-health leader becomes the first Muslim elected to the US Senate, defeating Republican Mike Rogers in Michigan.",
+    "category": "International",
+    "author": "Parvaiz Ahmed Reshi",
+    "authorRole": "Owner, Publisher & Editor-in-Chief",
+    "date": "December 2026",
+    "readTime": "6 min read",
+    "image": "/december_images/page_28_img_44.jpg",
+    "caption": "Abdul El-Sayed, newly elected United States Senator from Michigan, on the campaign trail in November 2026.",
+    "featured": false,
+    "isCoverStory": false,
+    "pullQuote": "History is not written by elections alone. It is written through decisions, public service, courage, accountability and the ability to deliver on promises.",
+    "excerpt": "History sometimes arrives through unexpected doors. The remarkable political journey of Abdul El-Sayed, the newly elected United States Senator from Michigan, represents one such moment in contemporary American history.",
+    "content": [
+      "History sometimes arrives through unexpected doors. The remarkable political journey of Abdul El-Sayed, the newly elected United States Senator from Michigan, represents one such moment in contemporary American history. In the November 3, 2026 midterm elections, El-Sayed defeated Republican candidate Mike Rogers in Michigan's Senate race, becoming the first Muslim elected to the United States Senate.",
+      "Born in Michigan to Egyptian immigrant parents, El-Sayed's story reflects the experience of a family that built its life in America while maintaining its cultural roots. A physician, epidemiologist and public-health professional, he built his professional identity around healthcare, research and public service before entering the political arena, having previously served as Detroit's health department director.",
+      "His transition from medicine to politics was driven by an interest in the wider social conditions affecting people's lives. For him, public health is not limited to hospitals, doctors and medicines; it also involves poverty, housing, education, employment and access to essential services. His campaign placed universal healthcare, economic fairness and reducing the influence of corporate money in politics at its centre, with Medicare for All attracting considerable attention.",
+      "The road to the Senate was not easy. El-Sayed first had to overcome a competitive Democratic primary before facing Rogers in the general election. The campaign became a national debate about healthcare, economic priorities, immigration, religious identity and the political future of Michigan. On November 3, voters delivered their verdict.",
+      "His achievement is particularly significant because Muslims have long been part of American society, contributing to education, business, medicine, science and public administration, yet representation at the highest levels of national government has remained limited. At the same time, his election does not mean that every challenge facing minority communities has been resolved; representation is an important beginning, but the real test of leadership lies in policies and measurable public outcomes.",
+      "For young people across the world, especially those from communities that feel politically underrepresented, El-Sayed's journey offers an important lesson. Education, professional dedication, public engagement and democratic participation can open doors that once appeared beyond reach. The election may have opened the doors of the Senate, but the real chapter of his legacy begins with the responsibilities of leadership."
+    ],
+    "tags": [
+      "International",
+      "United States",
+      "Abdul El-Sayed",
+      "Elections",
+      "Representation"
+    ]
+  },
+  {
+    "id": "dec-art-11",
+    "slug": "gazas-77-year-old-engineer-lifetime-of-knowledge",
+    "title": "Gaza's 77-Year-Old Engineer: A Lifetime of Knowledge Amid the Ruins of War",
+    "subtitle": "The story of Abdullah Ayoub, a mechanical engineer and teacher, reminds the world that war cannot destroy wisdom, dignity or courage.",
+    "category": "International",
+    "author": "The Legends Ink Monthly",
+    "authorRole": "International Affairs Desk",
+    "date": "December 2026",
+    "readTime": "5 min read",
+    "image": "/december_images/page_24_img_38.jpg",
+    "caption": "Families walking through the rubble of destroyed neighbourhoods in Gaza, where thousands continue to struggle for survival.",
+    "featured": false,
+    "isCoverStory": false,
+    "pullQuote": "A lifetime of knowledge deserves respect. An elderly man's dignity deserves protection. And the people of Gaza deserve a future in which education replaces destruction.",
+    "excerpt": "When war destroys homes, it cannot destroy the wisdom, dignity and courage of a human being. In a land where buildings have been reduced to rubble, the story of a 77-year-old man from Gaza offers a powerful reminder of human resilience.",
+    "content": [
+      "When war destroys homes, it cannot destroy the wisdom, dignity and courage of a human being. In a land where buildings have been reduced to rubble, dreams have been buried beneath debris and thousands of families struggle for survival, the story of a 77-year-old man from Gaza offers a powerful reminder of human resilience.",
+      "According to the social media post shared, Abdullah Ayoub is a 77-year-old mechanical engineer who has also served as a teacher in several countries around the world. A man who spent much of his life acquiring knowledge and educating others is now seen standing amid the harsh realities of Gaza's humanitarian crisis. The contrast is heartbreaking.",
+      "The crisis in Gaza is often presented through statistics: the number of casualties, damaged buildings, displaced families and destroyed infrastructure. But behind every statistic is a human story. There are elderly people who have spent decades building their lives, teachers who have shaped generations, doctors who have served communities and children whose education has been interrupted.",
+      "A mechanical engineer and an experienced teacher represent something much greater than professional qualifications. They represent knowledge, experience and the human capacity to contribute to future generations. Gaza needs more than temporary humanitarian assistance; it needs peace, functioning schools, hospitals, universities and homes, and opportunities for its people to rebuild their lives.",
+      "What does it mean when a 77-year-old educator, who devoted his life to teaching and professional service, is caught in the devastation of war? The story of Abdullah Ayoub should not be remembered merely as another emotional social-media moment. It should remind humanity that behind every war is a generation of people whose dreams, memories and achievements deserve protection.",
+      "The world must not become so accustomed to war that it forgets the value of human life. Protecting human dignity, civilian lives and educational institutions is not a political favour; it is a humanitarian and moral responsibility."
+    ],
+    "tags": [
+      "International",
+      "Gaza",
+      "Humanitarian Crisis",
+      "Education",
+      "Human Dignity"
+    ]
+  }
+];
+
+// Default active articles are the latest December 2026 edition
+export const ARTICLES: Article[] = [...DECEMBER_ARTICLES];
 
 export const NAVIGATION_CATEGORIES = [
   "Home",

@@ -2,7 +2,7 @@
 // Stores every uploaded magazine PDF & its extracted articles in IndexedDB
 // so that switching between months (e.g. October, November) preserves the full archive.
 
-import { Article, NOVEMBER_ARTICLES, OCTOBER_ARTICLES } from '../data/magazineContent';
+import { Article, DECEMBER_ARTICLES, NOVEMBER_ARTICLES, OCTOBER_ARTICLES } from '../data/magazineContent';
 import { fetchLiveActiveIssueFromRemote, fetchLiveArchivedIssuesFeed } from './liveSyncService';
 
 const DB_NAME = 'magzine_portal_db';
@@ -38,8 +38,21 @@ interface ArchivedIssueRecord extends ArchivedIssue {
   pdfType: string;
 }
 
+export const DEFAULT_DECEMBER_ID = 'dec-2026';
 export const DEFAULT_NOVEMBER_ID = 'nov-2026';
 export const DEFAULT_OCTOBER_ID = 'oct-2026';
+
+export const DEFAULT_DECEMBER_ISSUE: ArchivedIssue = {
+  id: DEFAULT_DECEMBER_ID,
+  monthYear: 'December 2026',
+  title: 'The Legends Ink — December 2026',
+  issueLabel: 'VOL. 01 • ISSUE 05 • DECEMBER 2026',
+  fileName: 'tli-december-2026.pdf',
+  coverImage: '/december-2026-cover.png',
+  pageCount: 32,
+  uploadedAt: '2026-12-01T00:00:00.000Z',
+  articles: DECEMBER_ARTICLES,
+};
 
 export const DEFAULT_NOVEMBER_ISSUE: ArchivedIssue = {
   id: DEFAULT_NOVEMBER_ID,
@@ -64,6 +77,13 @@ export const DEFAULT_OCTOBER_ISSUE: ArchivedIssue = {
   uploadedAt: '2026-10-16T00:00:00.000Z',
   articles: OCTOBER_ARTICLES,
 };
+
+/** Resolve a stored issue fileName into a browser-loadable PDF path. */
+function resolveIssuePdfUrl(fileName: string | undefined, fallbackName: string): string {
+  const name = fileName && fileName.trim() ? fileName.trim() : fallbackName;
+  if (name.startsWith('http') || name.startsWith('/') || name.startsWith('blob:')) return name;
+  return `/${name}`;
+}
 
 // ─── IndexedDB helpers ────────────────────────────────────
 
@@ -196,6 +216,7 @@ export async function listArchivedIssues(): Promise<ArchivedIssue[]> {
     const issueMap = new Map<string, ArchivedIssue>();
     issueMap.set(DEFAULT_OCTOBER_ID, DEFAULT_OCTOBER_ISSUE);
     issueMap.set(DEFAULT_NOVEMBER_ID, DEFAULT_NOVEMBER_ISSUE);
+    issueMap.set(DEFAULT_DECEMBER_ID, DEFAULT_DECEMBER_ISSUE);
 
     remoteFeed.forEach((item) => {
       if (item && item.id) issueMap.set(item.id, item);
@@ -208,7 +229,7 @@ export async function listArchivedIssues(): Promise<ArchivedIssue[]> {
     const combined = Array.from(issueMap.values());
     return combined.sort((a, b) => new Date(b.uploadedAt).getTime() - new Date(a.uploadedAt).getTime());
   } catch {
-    return [DEFAULT_NOVEMBER_ISSUE, DEFAULT_OCTOBER_ISSUE];
+    return [DEFAULT_DECEMBER_ISSUE, DEFAULT_NOVEMBER_ISSUE, DEFAULT_OCTOBER_ISSUE];
   }
 }
 
@@ -223,15 +244,38 @@ export async function loadIssueFromArchive(
       const remoteFeed = await fetchLiveArchivedIssuesFeed();
       const foundRemote = remoteFeed.find((i) => i.id === id);
       if (foundRemote) {
-        const url = foundRemote.fileName?.startsWith('http')
-          ? foundRemote.fileName
-          : foundRemote.fileName?.startsWith('/')
-          ? foundRemote.fileName
-          : `/issues/${foundRemote.fileName || 'current-issue.pdf'}`;
+        const url = resolveIssuePdfUrl(foundRemote.fileName, 'current-issue.pdf');
         return { issue: foundRemote, blobUrl: url };
       }
     } catch {
       // ignore
+    }
+
+    // If it's the baseline December issue
+    if (id === DEFAULT_DECEMBER_ID) {
+      try {
+        const db = await openDB();
+        const customRecord = await new Promise<ArchivedIssueRecord | undefined>((resolve, reject) => {
+          const tx = db.transaction(ISSUES_STORE, 'readonly');
+          const store = tx.objectStore(ISSUES_STORE);
+          const req = store.get(DEFAULT_DECEMBER_ID);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+
+        if (customRecord && customRecord.pdfBuffer) {
+          const blob = new Blob([customRecord.pdfBuffer], { type: customRecord.pdfType || 'application/pdf' });
+          const { pdfBuffer: _buf, pdfType: _type, ...meta } = customRecord;
+          return { issue: meta, blobUrl: URL.createObjectURL(blob) };
+        }
+      } catch {
+        // proceed to default
+      }
+
+      return {
+        issue: DEFAULT_DECEMBER_ISSUE,
+        blobUrl: '/tli-december-2026.pdf',
+      };
     }
 
     // If it's the baseline November issue
@@ -298,10 +342,10 @@ export async function loadIssueFromArchive(
     });
 
     if (!record || !record.pdfBuffer) {
-      // Fallback to baseline November if record not found
+      // Fallback to the baseline December issue if record not found
       return {
-        issue: DEFAULT_NOVEMBER_ISSUE,
-        blobUrl: '/tli-november-2026.pdf',
+        issue: DEFAULT_DECEMBER_ISSUE,
+        blobUrl: '/tli-december-2026.pdf',
       };
     }
 
@@ -312,8 +356,8 @@ export async function loadIssueFromArchive(
     return { issue: meta, blobUrl };
   } catch {
     return {
-      issue: DEFAULT_NOVEMBER_ISSUE,
-      blobUrl: '/tli-november-2026.pdf',
+      issue: DEFAULT_DECEMBER_ISSUE,
+      blobUrl: '/tli-december-2026.pdf',
     };
   }
 }
@@ -328,11 +372,7 @@ export async function loadActiveIssue(): Promise<{
   try {
     const remoteActive = await fetchLiveActiveIssueFromRemote();
     if (remoteActive) {
-      const remotePdfUrl = remoteActive.fileName?.startsWith('http')
-        ? remoteActive.fileName
-        : remoteActive.fileName?.startsWith('/')
-        ? remoteActive.fileName
-        : `/issues/${remoteActive.fileName || 'active-issue.pdf'}`;
+      const remotePdfUrl = resolveIssuePdfUrl(remoteActive.fileName, 'active-issue.pdf');
       return {
         issue: remoteActive,
         blobUrl: remotePdfUrl,
@@ -372,17 +412,17 @@ export async function loadActiveIssue(): Promise<{
     // fallback below
   }
 
-  // 4. Baseline default: November 2026
+  // 4. Baseline default: December 2026
   return {
-    issue: DEFAULT_NOVEMBER_ISSUE,
-    blobUrl: '/tli-november-2026.pdf',
+    issue: DEFAULT_DECEMBER_ISSUE,
+    blobUrl: '/tli-december-2026.pdf',
   };
 }
 
 // ─── Delete an issue from the archive ─────────────────────
 
 export async function deleteIssueFromArchive(id: string): Promise<void> {
-  if (id === DEFAULT_NOVEMBER_ID || id === DEFAULT_OCTOBER_ID) {
+  if (id === DEFAULT_DECEMBER_ID || id === DEFAULT_NOVEMBER_ID || id === DEFAULT_OCTOBER_ID) {
     // Baseline issues cannot be permanently wiped
     return;
   }
@@ -395,10 +435,10 @@ export async function deleteIssueFromArchive(id: string): Promise<void> {
     req.onerror = () => reject(req.error);
   });
 
-  // If the deleted issue was active, revert to November
+  // If the deleted issue was active, revert to December
   const activeId = await getActiveIssueId();
   if (activeId === id) {
-    await setActiveIssueId(DEFAULT_NOVEMBER_ID);
+    await setActiveIssueId(DEFAULT_DECEMBER_ID);
   }
 }
 
@@ -413,5 +453,5 @@ export async function clearIssueArchive(): Promise<void> {
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
   });
-  await setActiveIssueId(DEFAULT_NOVEMBER_ID);
+  await setActiveIssueId(DEFAULT_DECEMBER_ID);
 }

@@ -78,7 +78,7 @@ export const EditorialCMSModal: React.FC<EditorialCMSModalProps> = ({
   onUpdateArticles,
   onUpdatePdfIssue,
   currentPdfTitle,
-  currentCoverImage = '/october-2026-cover.png',
+  currentCoverImage = '/december-2026-cover.png',
   archivedIssues = [],
   activeIssueId,
   onSwitchIssue,
